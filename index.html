@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎉 नववर्ष 2026 की शुभकामनाएं 🎉</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    height:100vh;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at top, rgba(255,215,0,0.25), transparent 60%),
+      linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:#fff;
+}
+
+.overlay{
+    backdrop-filter: blur(4px);
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+}
+
+/* Title */
+.title{
+    font-size:38px;
+    font-weight:900;
+    background:linear-gradient(90deg,#ff4e50,#f9d423,#00ffd5,#c77dff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation: glow 2.5s infinite alternate;
+    margin-bottom:12px;
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 10px #ffd700;}
+    to{text-shadow:0 0 40px #ff4081;}
+}
+
+/* GIF */
+.gif{
+    width:90%;
+    max-width:360px;
+    border-radius:18px;
+    box-shadow:0 0 35px rgba(255,215,0,0.6);
+    margin:12px 0;
+}
+
+/* Wish */
+.wish{
+    font-size:20px;
+    margin-top:8px;
+    animation: fadeUp 1.5s ease;
+}
+
+/* Shayari */
+.shayari{
+    margin-top:12px;
+    font-size:18px;
+    line-height:1.7;
+    color:#ffeb3b;
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer{
+    0%{text-shadow:0 0 5px #ff5722;}
+    50%{text-shadow:0 0 20px #ffd700;}
+    100%{text-shadow:0 0 5px #00e5ff;}
+}
+
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(30px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* Input */
+input{
+    margin-top:14px;
+    padding:12px;
+    width:80%;
+    max-width:300px;
+    border-radius:12px;
+    border:none;
+    font-size:16px;
+    text-align:center;
+    outline:none;
+}
+
+/* Name wish */
+.nameWish{
+    margin-top:10px;
+    font-size:18px;
+}
+
+/* Button */
+button{
+    margin-top:16px;
+    padding:12px 28px;
+    font-size:18px;
+    background:linear-gradient(90deg,#25D366,#1ebe5d);
+    color:#fff;
+    border:none;
+    border-radius:30px;
+    box-shadow:0 0 18px rgba(37,211,102,0.8);
+    cursor:pointer;
+}
+
+/* Fireworks Canvas */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="overlay">
+
+    <div class="title">🎉 नववर्ष 2026 की हार्दिक शुभकामनाएं 🎉</div>
+
+    <img class="gif" src="https://media.giphy.com/media/8VlHDlVE7XFkmhSJzZ/giphy.gif">
+
+    <div class="wish">
+        🥳 आपको और आपके परिवार को 🏡  
+        <br>नए साल की ढेर सारी शुभकामनाएं 🎊✨
+    </div>
+
+    <div class="shayari">
+        🌸 नया साल नई खुशियाँ लाए,<br>
+        ✨ हर दिन उम्मीद जगाए,<br>
+        🎯 सपने हों पूरे, ग़म दूर जाएँ,<br>
+        🎆 जीवन में बस उत्सव छाए 🥳
+    </div>
+
+    <input type="text" id="name" placeholder="✍️ अपना नाम लिखें">
+
+    <div class="nameWish" id="nameWish"></div>
+
+    <button onclick="shareWhatsApp()">📲 WhatsApp पर शेयर करें</button>
+
+</div>
+
+<script>
+/* Auto Name from Link */
+const params=new URLSearchParams(window.location.search);
+const autoName=params.get("name");
+if(autoName){
+    document.getElementById("name").value=autoName;
+    generateWish();
+}
+document.getElementById("name").addEventListener("input",generateWish);
+
+function generateWish(){
+    let name=document.getElementById("name").value;
+    document.getElementById("nameWish").innerText=
+    name ? `🎉 ${name} की ओर से आपको और आपके परिवार को नववर्ष 2026 की हार्दिक शुभकामनाएं 🎆` : "";
+}
+
+function shareWhatsApp(){
+    let name=document.getElementById("name").value || "आपके अपने";
+    let link=window.location.origin+window.location.pathname+"?name="+encodeURIComponent(name);
+    let msg=
+`🎊 नववर्ष 2026 की शुभकामनाएं 🎊
+
+🥳 ${name} की ओर से आपको और आपके परिवार को
+नए साल की ढेर सारी शुभकामनाएं ✨🎆
+
+👇 यहाँ क्लिक करें:
+${link}`;
+    window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+}
+
+/* 3D Fireworks */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let particles=[];
+function firework(){
+    let x=Math.random()*canvas.width;
+    let y=Math.random()*canvas.height/2;
+    for(let i=0;i<90;i++){
+        particles.push({
+            x,y,
+            a:Math.random()*2*Math.PI,
+            s:Math.random()*6+2,
+            r:Math.random()*3+1,
+            l:70,
+            c:`hsl(${Math.random()*360},100%,60%)`
+        });
+    }
+}
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach((p,i)=>{
+        p.x+=Math.cos(p.a)*p.s;
+        p.y+=Math.sin(p.a)*p.s;
+        p.l--;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,2*Math.PI);
+        ctx.fillStyle=p.c;
+        ctx.fill();
+        if(p.l<=0)particles.splice(i,1);
+    });
+    requestAnimationFrame(animate);
+}
+setInterval(firework,900);
+animate();
+</script>
+
+</body>
+</html>
+
+<script>
+  atOptions = {
+    'key' : '2890762e058dec81ab9eba7a8250d495',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/2890762e058dec81ab9eba7a8250d495/invoke.js"></script>
+
+<script>
+  atOptions = {
+    'key' : '2890762e058dec81ab9eba7a8250d495',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/2890762e058dec81ab9eba7a8250d495/invoke.js"></script>
